@@ -75,6 +75,16 @@ GLOBAL_LIST_INIT(almayer_ship_sections, list(
 	"Lower deck Aftship"
 ))
 
+GLOBAL_LIST_INIT(lordjrim_ship_sections, list(
+	"Upper deck Foreship",
+	"Upper deck Aftship",
+	"Mid deck Foreship",
+	"Mid deck Midship",
+	"Mid deck Aftship",
+	"Lower deck Midship",
+	"Lower deck Aftship"
+))
+
 
 GLOBAL_VAR_INIT(internal_tick_usage, 0.2 * world.tick_lag)
 
