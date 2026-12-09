@@ -43,6 +43,7 @@
 #define UNDERFLOOR_OBJ_LAYER 2.46
 /// catwalk overlay of /turf/open/floor/plating/plating_catwalk
 #define CATWALK_LAYER 2.5
+#define ABOVE_CATWALK_LAYER 2.501
 /// Alien weeds and node layer
 #define WEED_LAYER 2.51
 /// Over weeds, such as blood

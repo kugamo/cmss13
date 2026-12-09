@@ -303,6 +303,9 @@
 	name = "Ultra-reinforced glass door"
 	desc = "A window, that is also a door. A windoor if you will. It is indestructible."
 
+/obj/structure/machinery/door/window/ultra/right
+	base_state = "right"
+
 /obj/structure/machinery/door/window/ultra/Initialize(mapload, ...)
 	. = ..()
 	if(is_mainship_level(z))

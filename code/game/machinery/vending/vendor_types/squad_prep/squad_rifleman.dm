@@ -148,6 +148,16 @@ GLOBAL_LIST_INIT(cm_vending_clothing_marine, list(
 
 	vendor_role = list(JOB_SQUAD_MARINE)
 
+/obj/structure/machinery/cm_vending/clothing/marine/cryo_locker
+	name = "\improper Cyrodorms Lockers"
+	desc = "Lockers for storing uniforms and personal effects while in you are in cryo."
+	icon_state = "cryo_lockers"
+
+/obj/structure/machinery/cm_vending/clothing/marine/cryo_locker/get_listed_products(mob/user)
+	return list(
+		list("Standard Marine Uniform & Boots", 0, list(/obj/item/clothing/under/marine, /obj/item/clothing/shoes/marine/knife), MARINE_CAN_BUY_SHOES, VENDOR_ITEM_MANDATORY)
+	)
+
 /obj/structure/machinery/cm_vending/clothing/marine/get_listed_products(mob/user)
 	return GLOB.cm_vending_clothing_marine
 
@@ -167,6 +177,33 @@ GLOBAL_LIST_INIT(cm_vending_clothing_marine, list(
 	headset_type = /obj/item/device/radio/headset/almayer/marine/charlie
 
 /obj/structure/machinery/cm_vending/clothing/marine/delta
+	squad_tag = SQUAD_MARINE_4
+	req_access = list(ACCESS_MARINE_DELTA)
+	headset_type = /obj/item/device/radio/headset/almayer/marine/delta
+
+/obj/structure/machinery/cm_vending/clothing/marine/lordjrim
+
+/obj/structure/machinery/cm_vending/clothing/marine/lordjrim/get_listed_products(mob/user)
+	var/list/altered_contents = GLOB.cm_vending_clothing_marine.Copy()
+	altered_contents[2] = list("Standard Marine Apparel", 0, list(/obj/item/clothing/gloves/marine, /obj/item/device/radio/headset/almayer/marine, /obj/item/clothing/head/helmet/marine), MARINE_CAN_BUY_UNIFORM, VENDOR_ITEM_MANDATORY)
+	return altered_contents
+
+/obj/structure/machinery/cm_vending/clothing/marine/lordjrim/alpha
+	squad_tag = SQUAD_MARINE_1
+	req_access = list(ACCESS_MARINE_ALPHA)
+	headset_type = /obj/item/device/radio/headset/almayer/marine/alpha
+
+/obj/structure/machinery/cm_vending/clothing/marine/lordjrim/bravo
+	squad_tag = SQUAD_MARINE_2
+	req_access = list(ACCESS_MARINE_BRAVO)
+	headset_type = /obj/item/device/radio/headset/almayer/marine/bravo
+
+/obj/structure/machinery/cm_vending/clothing/marine/lordjrim/charlie
+	squad_tag = SQUAD_MARINE_3
+	req_access = list(ACCESS_MARINE_CHARLIE)
+	headset_type = /obj/item/device/radio/headset/almayer/marine/charlie
+
+/obj/structure/machinery/cm_vending/clothing/marine/lordjrim/delta
 	squad_tag = SQUAD_MARINE_4
 	req_access = list(ACCESS_MARINE_DELTA)
 	headset_type = /obj/item/device/radio/headset/almayer/marine/delta

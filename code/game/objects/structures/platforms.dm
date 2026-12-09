@@ -34,7 +34,7 @@
 				layer = UNDER_WATER_PLATFORMS_LAYER
 				plane = FLOOR_PLANE
 			else
-				layer = TURF_LAYER
+				layer = BETWEEN_OBJECT_ITEM_LAYER
 		if(EAST)
 			if(is_water)
 				layer = UNDER_WATER_PLATFORMS_LAYER
@@ -394,6 +394,19 @@
 /obj/structure/platform/metal/almayer_smooth/west
 	dir = WEST
 
+/obj/structure/platform/metal/research
+	icon_state = "research"
+	explo_proof = TRUE
+
+/obj/structure/platform/metal/research/north
+	dir = NORTH
+
+/obj/structure/platform/metal/research/east
+	dir = EAST
+
+/obj/structure/platform/metal/research/west
+	dir = WEST
+
 /obj/structure/platform/metal/kutjevo
 	icon_state = "kutjevo_platform"
 	name = "raised metal edge"
@@ -652,6 +665,31 @@
 	dir = SOUTHEAST
 
 /obj/structure/platform_decoration/metal/almayer_smooth/southwest
+	dir = SOUTHWEST
+
+/obj/structure/platform_decoration/metal/research
+	icon_state = "research_deco"
+	explo_proof = TRUE
+
+/obj/structure/platform_decoration/metal/research/north
+	dir = NORTH
+
+/obj/structure/platform_decoration/metal/research/east
+	dir = EAST
+
+/obj/structure/platform_decoration/metal/research/west
+	dir = WEST
+
+/obj/structure/platform_decoration/metal/research/northeast
+	dir = NORTHEAST
+
+/obj/structure/platform_decoration/metal/research/northwest
+	dir = NORTHWEST
+
+/obj/structure/platform_decoration/metal/research/southeast
+	dir = SOUTHEAST
+
+/obj/structure/platform_decoration/metal/research/southwest
 	dir = SOUTHWEST
 
 /obj/structure/platform_decoration/metal/kutjevo

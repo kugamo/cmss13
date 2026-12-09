@@ -72,7 +72,10 @@
 			setDir(direction)
 		switch(dir)
 			if(NORTH)
-				layer = BELOW_TABLE_LAYER
+				if(pixel_y >= 16)
+					layer = ABOVE_MOB_LAYER
+				else
+					layer = BELOW_TABLE_LAYER
 			if(SOUTH)
 				layer = ABOVE_MOB_LAYER
 			else

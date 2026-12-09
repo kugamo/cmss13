@@ -1130,6 +1130,55 @@
 	icon_state = "greenfull2"
 
 
+/turf/open/floor/almayer/darkgreen
+	icon_state = "darkgreen"
+
+/turf/open/floor/almayer/darkgreen/north
+	dir = NORTH
+
+/turf/open/floor/almayer/darkgreen/south
+	dir = SOUTH
+
+/turf/open/floor/almayer/darkgreen/east
+	dir = EAST
+
+/turf/open/floor/almayer/darkgreen/west
+	dir = WEST
+
+/turf/open/floor/almayer/darkgreen/northeast
+	dir = NORTHEAST
+
+/turf/open/floor/almayer/darkgreen/northwest
+	dir = NORTHWEST
+
+/turf/open/floor/almayer/darkgreen/southeast
+	dir = SOUTHEAST
+
+/turf/open/floor/almayer/darkgreen/southwest
+	dir = SOUTHWEST
+
+/turf/open/floor/almayer/darkgreencorner
+	icon_state = "darkgreencorner"
+
+/turf/open/floor/almayer/darkgreencorner/north
+	dir = NORTH
+
+/turf/open/floor/almayer/darkgreencorner/south
+	dir = SOUTH
+
+/turf/open/floor/almayer/darkgreencorner/east
+	dir = EAST
+
+/turf/open/floor/almayer/darkgreencorner/west
+	dir = WEST
+
+/turf/open/floor/almayer/darkgreenfull
+	icon_state = "darkgreenfull"
+
+/turf/open/floor/almayer/darkgreenfull2
+	icon_state = "darkgreenfull2"
+
+
 // All SILVER tiles (normal, smooth edge, smooth borderless, smooth ends, corners, full, full smooth)
 
 /turf/open/floor/almayer/silver

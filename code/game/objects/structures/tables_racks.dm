@@ -804,17 +804,27 @@
 
 /obj/structure/surface/table/reinforced/almayer_blend
 	desc = "A square metal surface resting on its fat metal bottom. You can't flip something that doesn't have legs."
-	icon_state = "reqStable" //instance, this is a static table for req.
-	table_prefix = "reqS"
+	icon_state = "reqtable" //instance, this is a static table for req.
+	table_prefix = "req"
 	tiles_with = list(
 		/obj/structure/window/framed/almayer,
 		/obj/structure/machinery/door/airlock,
 		/turf/closed/wall,
 	)
 
+/obj/structure/surface/table/reinforced/almayer_blend/update_icon()
+	. = ..()
+	dir = initial(dir)
+
 /obj/structure/surface/table/reinforced/almayer_blend/north
-	icon_state = "reqNtable"
-	table_prefix = "reqN"
+
+	dir = NORTH
+
+/obj/structure/surface/table/reinforced/almayer_blend/east
+	dir = EAST
+
+/obj/structure/surface/table/reinforced/almayer_blend/west
+	dir = WEST
 
 /obj/structure/surface/table/reinforced/almayer_blend/flip(direction)
 	return 0

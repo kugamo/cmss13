@@ -405,7 +405,7 @@
 	unslashable = TRUE
 	unacidable = TRUE
 	health = null
-	layer = ABOVE_TURF_LAYER//Being on turf layer was causing issues with cameras. This SHOULDN'T cause any problems.
+	layer = ABOVE_CATWALK_LAYER//Being on turf layer was causing issues with cameras. This SHOULDN'T cause any problems.
 	plane = FLOOR_PLANE
 	density = FALSE
 	opacity = FALSE

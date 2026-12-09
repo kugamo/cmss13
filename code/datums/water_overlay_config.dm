@@ -57,3 +57,15 @@
 
 /datum/water_overlay_config/xeno/large
 	icon_size = 88
+
+/datum/water_overlay_config/immersed_coastline
+	special_culling_mask = TRUE
+	icon_state_key = "coastline"
+
+/datum/water_overlay_config/immersed_coastline/inner_corner
+	special_culling_mask = TRUE
+	icon_state_key = "coastline_inner"
+
+/datum/water_overlay_config/immersed_coastline/outer_corner
+	special_culling_mask = TRUE
+	icon_state_key = "coastline_outer"

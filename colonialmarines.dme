@@ -874,6 +874,7 @@
 #include "code\game\area\hijack.dm"
 #include "code\game\area\IceColony.dm"
 #include "code\game\area\kutjevo.dm"
+#include "code\game\area\lordjrim.dm"
 #include "code\game\area\LV1021_Falcons_Fury.dm"
 #include "code\game\area\LV522_Chances_Claim.dm"
 #include "code\game\area\LV624.dm"
