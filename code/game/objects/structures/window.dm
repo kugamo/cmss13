@@ -503,6 +503,28 @@
 	legacy_full = TRUE
 
 
+/obj/structure/window/viewport
+	name = "viewport"
+	desc = "What a view! Too bad the engineers who made this couldnt make it larger..."
+	icon = 'icons/obj/vehicles/interiors/general.dmi'
+	icon_state = "viewport_simple"
+	pixel_y = -4
+
+/obj/structure/window/viewport/Initialize()
+	. = ..()
+	var/turf/my_turf = get_turf(src)
+
+	if(!istype(my_turf, /turf/closed))
+		//runtime: viewport mapped onto a non-closed turf (wall)
+		qdel(src)
+
+	my_turf.opacity = FALSE
+
+
+/obj/structure/window/viewport/vertical
+	dir = EAST
+	pixel_y = 0
+
 
 //Framed windows
 

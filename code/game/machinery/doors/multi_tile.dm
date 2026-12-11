@@ -182,6 +182,9 @@
 	opacity = TRUE
 	glass = FALSE
 
+/obj/structure/machinery/door/airlock/multi_tile/almayer/medidoor/solid/solid_medbay
+	icon = 'icons/obj/structures/doors/2x1medidoor_solid2.dmi'
+
 /obj/structure/machinery/door/airlock/multi_tile/almayer/medidoor/solid/colony
 	req_access = null
 	req_one_access = list(ACCESS_CIVILIAN_MEDBAY, ACCESS_CIVILIAN_RESEARCH, ACCESS_CIVILIAN_COMMAND, ACCESS_CIVILIAN_PUBLIC)
