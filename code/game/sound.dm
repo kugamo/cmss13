@@ -490,6 +490,9 @@
 				sound = pick('sound/effects/water/wading1.ogg','sound/effects/water/wading2.ogg','sound/effects/water/wading3.ogg')
 			if("deepwading")
 				sound = pick('sound/effects/water/deepwading1.ogg','sound/effects/water/deepwading2.ogg','sound/effects/water/deepwading3.ogg','sound/effects/water/deepwading4.ogg')
+			//electrical arc
+			if("electrical_arc")
+				sound = pick('sound/effects/electricalarcs/electrical_arc1.ogg','sound/effects/electricalarcs/electrical_arc2.ogg','sound/effects/electricalarcs/electrical_arc3.ogg','sound/effects/electricalarcs/electrical_arc4.ogg','sound/effects/electricalarcs/electrical_arc5.ogg','sound/effects/electricalarcs/electrical_arc6.ogg')
 	return sound
 
 /client/proc/generate_sound_queues()

@@ -857,6 +857,14 @@
 /obj/structure/surface/table/reinforced/almayer_B/flip(direction)
 	return 0
 
+/obj/structure/surface/table/reinforced/almayer_C
+	desc = "A square metal surface resting on its fat metal bottom. You can't flip something that doesn't have legs."
+	icon_state = "whitereq_table" //this one actually auto-tiles, but has no flipped state!
+	table_prefix = "whitereq_"
+
+/obj/structure/surface/table/reinforced/almayer_C/flip(direction)
+	return 0
+
 /obj/structure/surface/table/reinforced/black
 	name = "black table"
 	desc = "A sleek black metal table. Its legs are securely bolted to the floor."

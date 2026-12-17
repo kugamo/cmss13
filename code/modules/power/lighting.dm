@@ -203,6 +203,15 @@
 	light_type = /obj/item/light_bulb/bulb
 	light_color = LIGHT_COLOR_XENON
 
+/obj/structure/machinery/light/small/red
+	icon_state = "rbulb1"
+	base_state = "rbulb"
+	fitting = "bulb"
+	brightness = 4
+	desc = "A small lighting fixture. It has an ominous red glow."
+	light_type = /obj/item/light_bulb/bulb
+	light_color = LIGHT_COLOR_FLARE
+
 /obj/structure/machinery/light/double
 	icon_state = "ptube1"
 	base_state = "ptube"

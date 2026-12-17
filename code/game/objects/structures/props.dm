@@ -1676,6 +1676,65 @@
 		playsound(loc, initial(emote.sound), 50, FALSE)
 	return TRUE
 
+/obj/structure/prop/invuln/above_ground_pipe
+	icon = 'icons/obj/structures/props/industrial/pipes_above_ground.dmi'
+	icon_state = "pipe"
+
+/obj/structure/prop/invuln/above_ground_pipe/support
+	icon_state = "pipes_ag1"
+
+/obj/structure/prop/invuln/above_ground_pipe/span
+	icon_state = "pipes_ag2"
+
+/obj/structure/prop/invuln/above_ground_pipe/t
+	icon_state = "pipes_ag4"
+
+/obj/structure/prop/invuln/above_ground_pipe/four
+	icon_state = "pipes_ag5"
+
+/obj/structure/prop/invuln/above_ground_pipe/ground
+	icon_state = "pipes_ag6"
+
+/obj/structure/prop/invuln/above_ground_pipe/end
+	icon_state = "pipes_ag7"
+
+/obj/structure/prop/invuln/fusion_reactor_top
+	name = "\improper S-156 Fusion Reactor Top"
+	desc = "A Westingland S-156 Fusion Reactor top"
+	icon = 'icons/obj/structures/props/industrial/96x96.dmi'
+	icon_state = "fusion_reactor_top"
+	flags_atom = parent_type::flags_atom | NO_ZFALL
+	layer = BILLBOARD_LAYER
+	pixel_x = -16
+	pixel_y = -10
+
+/obj/structure/prop/invuln/tranformer_arc
+	name = "\improper S-156 Fusion Reactor Discharge Relay"
+	desc = "A Westingland SS-156 Fusion Reactor Discharge Relay, don't stand too close"
+	icon = 'icons/obj/structures/props/industrial/transformer_arc.dmi'
+	icon_state = "node"
+	flags_atom = parent_type::flags_atom | NO_ZFALL
+	layer = BILLBOARD_LAYER
+
+/obj/structure/prop/invuln/tranformer_arc/proc/arc()
+	flick("arcing", src)
+	playsound(src, "electrical_arc",
+		vol = 35,
+		vary = TRUE,
+		sound_range = 12,
+		falloff = 2.5,
+		z_s_offset = -12,
+		echo = list(
+			0, 0,
+			-800, -1200,
+			0, 0, 0,
+			0.25, 1.2, 1.0,
+			0, 1.0,
+			0, 0, 0, 0,
+			1.0, 0
+		)
+	)
+
 // Body Bag Pile
 
 /obj/structure/prop/body_bag_pile

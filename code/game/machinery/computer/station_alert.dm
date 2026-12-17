@@ -93,3 +93,6 @@
 		icon_state = "alert:0"
 	..()
 	return
+
+/obj/structure/machinery/computer/station_alert/alt
+	icon_state = "engineering"

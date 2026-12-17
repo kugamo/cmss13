@@ -303,6 +303,14 @@
 	icon_state = "platform_sm_stair_alt"
 	explo_proof = TRUE
 
+/obj/structure/platform/metal/stair_cut/research_right
+	icon_state = "research_stair"
+	explo_proof = TRUE
+
+/obj/structure/platform/metal/stair_cut/research_left
+	icon_state = "research_stair_alt"
+	explo_proof = TRUE
+
 //------------------------------//
 //    Stone Stairs Platforms    //
 //------------------------------//

@@ -20,9 +20,11 @@
 	var/can_be_reinforced = TRUE //can we even reinforce this handrail or not?
 	///Whether a ground z-level handrail allows auto-climbing on harm intent
 	var/autoclimb = TRUE
+	var/starting_pixel_y
 
 /obj/structure/barricade/handrail/Initialize(mapload, ...)
 	. = ..()
+	starting_pixel_y = pixel_y
 	if(!is_ground_level(z))
 		if(autoclimb && is_mainship_level(z))
 			RegisterSignal(SSdcs, COMSIG_GLOB_HIJACK_LANDED, PROC_REF(reset_autoclimb))
@@ -37,10 +39,13 @@
 		if(SOUTH)
 			layer = ABOVE_MOB_LAYER
 		if(NORTH)
-			layer = initial(layer) - 0.01
+			if(starting_pixel_y > 3)
+				layer = ABOVE_MOB_LAYER + 0.1
+			else
+				layer = initial(layer) - 0.01
 		else
 			layer = initial(layer)
-	pixel_y = initial(pixel_y)
+	pixel_y = starting_pixel_y
 	if(!anchored)
 		pixel_y += 2
 	if(build_state == BARRICADE_BSTATE_FORTIFIED)

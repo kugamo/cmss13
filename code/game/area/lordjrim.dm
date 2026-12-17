@@ -950,10 +950,13 @@
 	fake_zlevel = 2 // middeck level
 	name = "\improper Mid Deck Elevator Access"
 
-/area/lordjrim/elevator/mid/fore
+/area/lordjrim/elevator/mid/fore	//researcb
 	name = "\improper Mid Deck Fore Elevator Access"
 
-/area/lordjrim/elevator/mid/aft
+/area/lordjrim/elevator/mid/mid	//medical
+	name = "\improper Mid Deck Mid Elevator Access"
+
+/area/lordjrim/elevator/mid/aft	//upper engineering
 	name = "\improper Mid Deck Aft Elevator Access"
 
 

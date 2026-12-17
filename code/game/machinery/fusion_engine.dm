@@ -487,8 +487,109 @@
 	desc = "A RDS-168 Fusion Reactor."
 
 
+/obj/structure/machinery/power/power_generator/reactor/large
+	name = "\improper S-156 Fusion Reactor"
+	desc = "A Westingland S-156 Fusion Reactor, 3 times the power output of the S-52!"
+	icon = 'icons/obj/structures/machinery/fusion_eng_large.dmi'
+	icon_state = "base"
+	power_gen = 150000
+	bound_width = 64    // 2 tiles
+	bound_height = 96  // 3 tiles
+	pixel_x = -32
+	var/list/arcers = list()
+	var/next_electrical_arc = INFINITY	//if we dont have any arcers this will skip logic in process
+
+/obj/structure/machinery/power/power_generator/reactor/large/LateInitialize()
+	. = ..()
+
+	var/turf/turf_above = locate(x, y, z + 1)
+	for(var/obj/structure/prop/invuln/tranformer_arc/arcer in range(5, turf_above))
+		arcers += arcer
+		message_admins("[src] found an arcer at:", arcer.x, arcer.y, arcer.z)
+	if(length(arcers))
+		next_electrical_arc = world.time + rand(15, 30) SECONDS
+
+/obj/structure/machinery/power/power_generator/reactor/large/update_icon()
+	overlays.Cut()
+	for(var/image/overlaid_image in contents)
+		qdel(overlaid_image)
+	switch(buildstate)
+		if(BUILDSTATE_DAMAGE_WELD)
+			if(dir == NORTH)
+				var/image/overlay = image(icon, src, icon_state="weld", layer=ABOVE_MOB_LAYER, dir=dir, pixel_x=0, pixel_y=32)
+				overlays += overlay
+			else
+				overlays += icon(icon, "weld")
+		if(BUILDSTATE_DAMAGE_WIRE)
+			if(dir == NORTH)
+				var/image/overlay = image(icon, src, icon_state="wire", layer=ABOVE_MOB_LAYER, dir=dir, pixel_x=0, pixel_y=32)
+				overlays += overlay
+			else
+				overlays += icon(icon, "wire")
+		if(BUILDSTATE_DAMAGE_WRENCH)
+			if(dir == NORTH)
+				var/image/overlay = image(icon, src, icon_state="wrench", layer=ABOVE_MOB_LAYER, dir=dir, pixel_x=0, pixel_y=32)
+				overlays += overlay
+			else
+				overlays += icon(icon, "wrench")
+	if(buildstate)
+		return
+
+	if(!is_on)
+		if(dir == NORTH)
+			var/image/overlay = image(icon, src, icon_state="off", layer=ABOVE_MOB_LAYER, dir=dir, pixel_x=0, pixel_y=32)
+			overlays += overlay
+		else
+			overlays += icon(icon, "off")
+		return
+
+	if(require_fusion_cell && !fusion_cell)
+		if(dir == NORTH)
+			var/image/overlay = image(icon, src, icon_state="cell_missing", layer=ABOVE_MOB_LAYER, dir=dir, pixel_x=0, pixel_y=32)
+			overlays += overlay
+		else
+			overlays += icon(icon, "cell_missing")
+		return
+
+	if(overloaded)
+		if(dir == NORTH)
+			var/image/overlay = image(icon, src, icon_state="overloaded", layer=ABOVE_MOB_LAYER, dir=dir, pixel_x=0, pixel_y=32)
+			overlays += overlay
+		else
+			overlays += icon(icon, "overloaded")
+		return
+
+	var/abs_percent = 100
+	var/closest_percent
+	for(var/current_percent in power_percent_states)
+		if(abs(current_percent-power_gen_percent) >= abs_percent)
+			continue
+		abs_percent = abs(current_percent-power_gen_percent)
+		closest_percent = current_percent
+		if(!abs_percent)
+			break
+	if(dir == NORTH)
+		var/image/overlay = image(icon, src, icon_state="on-[closest_percent]", layer=ABOVE_MOB_LAYER, dir=dir, pixel_x=0, pixel_y=32)
+		overlays += overlay
+	else
+		overlays += icon(icon, "on-[closest_percent]")
+
+/obj/structure/machinery/power/power_generator/reactor/large/process()
+	. = ..()
+
+	if(next_electrical_arc < world.time && is_on && powernet && length(arcers))
+		var/obj/structure/prop/invuln/tranformer_arc/chosen = pick(arcers)
+		chosen.arc()
+		next_electrical_arc = world.time + rand(15, 30) SECONDS
+
+/obj/structure/machinery/power/power_generator/reactor/large/start_functioning(enabling)
+	. = ..()
+	if(next_electrical_arc < world.time && length(arcers))
+		next_electrical_arc = world.time + rand(15, 30) SECONDS
+
 #undef BUILDSTATE_FUNCTIONAL
 #undef BUILDSTATE_DAMAGE_WELD
 #undef BUILDSTATE_DAMAGE_WIRE
 #undef BUILDSTATE_DAMAGE_WRENCH
 #undef REACTOR_FAIL_CHECK_TICKS
+
