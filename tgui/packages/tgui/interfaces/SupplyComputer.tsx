@@ -52,6 +52,8 @@ type SupplyComputerData = {
   black_market?: BooleanLike;
   mendoza_status?: BooleanLike;
   locked_out?: BooleanLike;
+
+  elevator?: ElevatorData;
 };
 
 type Pack = {
@@ -86,6 +88,13 @@ type Item = {
 type Icon = {
   icon: string;
   icon_state: string;
+};
+
+type ElevatorData = {
+  available: boolean;
+  current_stop: string | null;
+  moving: boolean;
+  asrs_id: string;
 };
 
 enum MenuOptions {
@@ -149,7 +158,7 @@ export const SupplyComputer = () => {
 
   return (
     <Window width={1050} height={700} theme={theme}>
-      <Window.Content>
+      <Window.Content scrollable>
         {!!modal && <Modal>{modal}</Modal>}
         <Stack fill>
           <Stack.Item width="200px">
@@ -167,6 +176,43 @@ export const SupplyComputer = () => {
             <Options menu={menu} category={selectedCategory} />
           </Stack.Item>
         </Stack>
+        <Section title="Requisitions Elevator">
+          {!data.elevator?.available ? (
+            <Box color="bad">Elevator system offline.</Box>
+          ) : (
+            <Stack vertical>
+              <Stack.Item>
+                <Box>
+                  Status: {data.elevator.moving ? 'In transit' : 'Idle'}
+                </Box>
+                <Box>
+                  Current location: {data.elevator.current_stop || 'Unknown'}
+                </Box>
+              </Stack.Item>
+              <Stack.Item>
+                <Button
+                  icon="arrow-down"
+                  content="Call to ASRS"
+                  disabled={data.elevator.moving}
+                  onClick={() => act('call_elevator_asrs')}
+                />
+                <Button
+                  icon="arrow-up"
+                  content="Send Away"
+                  disabled={data.elevator.moving}
+                  onClick={() => act('send_elevator_away')}
+                />
+              </Stack.Item>
+              {data.elevator.moving && (
+                <Stack.Item>
+                  <Box italic color="average">
+                    Elevator is currently moving. Controls locked.
+                  </Box>
+                </Stack.Item>
+              )}
+            </Stack>
+          )}
+        </Section>
       </Window.Content>
     </Window>
   );

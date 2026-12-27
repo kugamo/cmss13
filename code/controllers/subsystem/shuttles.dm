@@ -57,6 +57,19 @@ SUBSYSTEM_DEF(shuttle)
 	/// Are we currently in the process of loading a shuttle? Useful to ensure we don't load more than one at once, to avoid weird inconsistencies and possible runtimes.
 	var/loading_shuttle = FALSE
 
+	/// For shipside multilevel elevators, unique list of all the stops
+	var/list/obj/effect/landmark/supply_elevator/multilevel/elevator_stops = list()
+
+	/// Have all the multilevel elevator landmarks found eachother yet
+	var/list/elevator_network_built = FALSE
+
+	/// MultiElevators have dedicated controller objects, in this list
+	var/list/obj/structure/elevator_controller/elevator_controllers = list()
+
+	/// MultiElevators -- TODO:make this less snowflakey
+	var/datum/elevator_platform/general_elevator
+	var/datum/elevator_platform/req_elevator
+
 /datum/controller/subsystem/shuttle/Initialize(timeofday)
 	initial_load()
 	return SS_INIT_SUCCESS
@@ -737,6 +750,88 @@ SUBSYSTEM_DEF(shuttle)
 				else
 					to_chat(user, SPAN_WARNING("Something went wrong. Check logs/STUI for more details."))
 				loading_shuttle = FALSE
+
+///////////////////////////// MULTILEVEL ELEVATORS ---
+
+/**
+*	adds the stop from the subsystem list, stops call this on their init; to be later used in link_elevator_stops()
+*/
+/datum/controller/subsystem/shuttle/proc/register_elevator_stop(obj/effect/landmark/supply_elevator/multilevel/stop)
+	elevator_stops |= stop
+
+/**
+*	removes the stop from the subsystem list
+*/
+/datum/controller/subsystem/shuttle/proc/unregister_elevator_stop(obj/effect/landmark/supply_elevator/multilevel/stop)
+	elevator_stops -= stop
+
+/**
+*	Called by every multilevel elevator landmark after lateinit, early returns after being run once already
+*	Links all the landmarks together so they can send the elevator between themselves
+*/
+/datum/controller/subsystem/shuttle/proc/link_elevator_stops()
+	if(elevator_network_built)
+		return
+	elevator_network_built = TRUE
+
+	for(var/obj/effect/landmark/supply_elevator/multilevel/stop in elevator_stops)
+		// Checking for landmarks directly above/below in othe zlevels
+		var/turf/above_turf = locate(stop.x, stop.y, stop.z + 1)
+		var/turf/below_turf = locate(stop.x, stop.y, stop.z - 1)
+		if(above_turf)
+			stop.above = locate(/obj/effect/landmark/supply_elevator/multilevel) in above_turf
+		if(below_turf)
+			stop.below = locate(/obj/effect/landmark/supply_elevator/multilevel) in below_turf
+
+		// Checking for landmarks N/S/E/W
+		link_horizontal(stop, NORTH)
+		link_horizontal(stop, SOUTH)
+		link_horizontal(stop, EAST)
+		link_horizontal(stop, WEST)
+
+/**
+*	Searches for another multilevel elevator landmark in a particular direction starting from original one,
+*	and if found links it and returns
+*/
+/datum/controller/subsystem/shuttle/proc/link_horizontal(obj/effect/landmark/supply_elevator/multilevel/origin, dir)
+	var/turf/current = get_turf(origin)
+	var/step_dir = dir
+	var/max_steps = 200   // safety
+	for(var/i in 1 to max_steps)
+		current = get_step(current, step_dir)
+		if(!current || current.z != origin.z)
+			break
+		var/obj/effect/landmark/supply_elevator/multilevel/found = locate() in current
+		if(found)
+			if(found != origin && !(found in origin.horizontal))
+				origin.horizontal |= found
+				found.horizontal |= origin
+			break
+
+// simple getter, returns the stop via id
+/datum/controller/subsystem/shuttle/proc/get_elevator_stop_by_id(id)
+	for(var/obj/effect/landmark/supply_elevator/multilevel/stop in elevator_stops)
+		if(stop.id == id)
+			return stop
+
+// Simple helper, returns a list of all the stops on given zlevel
+/datum/controller/subsystem/shuttle/proc/get_stops_on_z(zlevel)
+	var/list/result = list()
+	for(var/obj/effect/landmark/supply_elevator/multilevel/stop in elevator_stops)
+		if(stop.z == zlevel)
+			result += stop
+	return result
+
+// Simple adjacency list for pathfinding (vertical + horizontal)
+/datum/controller/subsystem/shuttle/proc/get_neighbors(obj/effect/landmark/supply_elevator/multilevel/stop)
+	var/list/neighbors = list()
+	if(stop.above)
+		neighbors += stop.above
+	if(stop.below)
+		neighbors += stop.below
+	neighbors += stop.horizontal
+	return neighbors
+
 
 #undef MAX_TRANSIT_REQUEST_RETRIES
 #undef MAX_TRANSIT_TILE_COUNT

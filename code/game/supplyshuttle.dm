@@ -31,9 +31,15 @@ GLOBAL_DATUM_INIT(supply_controller, /datum/controller/supply, new())
 
 
 /area/supply/dock
-	name = "Supply Shuttle"
+	name = "Supply Elevator"
 	icon_state = "shuttle3"
 	requires_power = 0
+
+/area/supply/dock/secondary
+	name = "Secondary Elevator"
+	icon_state = "shuttle3"
+	requires_power = 0
+
 /area/supply/dock/uscm
 	name = "USCM Supply Shuttle"
 
@@ -169,8 +175,17 @@ GLOBAL_DATUM_INIT(supply_controller, /datum/controller/supply, new())
 
 		.["current_order"] += list(list_pack)
 
-	var/datum/shuttle/ferry/supply/shuttle = linked_supply_controller.shuttle
 	.["shuttle_status"] = "lowered"
+
+	.["elevator"] = list(
+		"available" = !!SSshuttle.req_elevator,
+		"current_stop" = SSshuttle.req_elevator?.current_stop?.display_name,
+		"moving" = SSshuttle.req_elevator?.moving,
+		"asrs_id" = "asrs"   // or whatever id you gave the ASRS landmark
+	)
+
+	var/datum/shuttle/ferry/supply/shuttle = linked_supply_controller.shuttle
+
 	if (shuttle.has_arrive_time())
 		.["shuttle_status"] = "moving"
 		return
@@ -330,6 +345,19 @@ GLOBAL_DATUM_INIT(supply_controller, /datum/controller/supply, new())
 
 		if("keyboard")
 			playsound(src, "keyboard", 15, 1)
+
+		if("call_elevator_asrs")
+			var/obj/effect/landmark/supply_elevator/multilevel/asrs = SSshuttle.get_elevator_stop_by_id("asrs")
+			if(asrs && SSshuttle.req_elevator)
+				SSshuttle.req_elevator.request_move(asrs, usr)
+			return TRUE
+
+		if("send_elevator_away")
+			// Example: send to a default parking stop
+			var/obj/effect/landmark/supply_elevator/multilevel/park = SSshuttle.get_elevator_stop_by_id("req_park")
+			if(park && SSshuttle.req_elevator)
+				SSshuttle.req_elevator.request_move(park, usr)
+			return TRUE
 
 /obj/structure/machinery/computer/supply/ui_status(mob/user)
 	. = ..()

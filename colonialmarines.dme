@@ -2598,6 +2598,7 @@
 #include "code\modules\shuttle\shuttles\crashable\crashable.dm"
 #include "code\modules\shuttle\shuttles\crashable\escape_shuttle.dm"
 #include "code\modules\shuttle\shuttles\crashable\lifeboats.dm"
+#include "code\modules\shuttles\elevator_network.dm"
 #include "code\modules\shuttles\shuttle.dm"
 #include "code\modules\shuttles\shuttle_ferry.dm"
 #include "code\modules\shuttles\shuttle_supply.dm"

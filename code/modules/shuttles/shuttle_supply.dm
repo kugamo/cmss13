@@ -39,6 +39,32 @@
 		shuttle.NE.vis_contents += shuttle.elevator_animation
 	return INITIALIZE_HINT_QDEL
 
+/obj/effect/landmark/supply_elevator/multilevel
+	name = "multilevel supply elevator stop"
+	icon_state = "elevator"
+	var/display_name = "Elevator Stop"	//Used in UI
+	var/req_exclusive = FALSE	//Is this stop only accessible to requistions
+	var/occupied_by	//the actual elevator if its stopped here
+	var/id
+
+	// Network links (populated in LateInitialize)
+	var/obj/effect/landmark/supply_elevator/multilevel/above
+	var/obj/effect/landmark/supply_elevator/multilevel/below
+	var/list/obj/effect/landmark/supply_elevator/multilevel/horizontal = list()
+
+/obj/effect/landmark/supply_elevator/multilevel/Initialize(mapload, ...)
+	. = ..()
+	if(!id)
+		id = "[x]-[y]-[z]"
+	SSshuttle.register_elevator_stop(src)
+
+/obj/effect/landmark/supply_elevator/multilevel/LateInitialize()
+	. = ..()
+	SSshuttle.link_elevator_stops()
+
+/obj/effect/landmark/supply_elevator/multilevel/Destroy()
+	SSshuttle.unregister_elevator_stop(src)
+	return ..()
 
 
 /datum/shuttle/ferry/supply

@@ -30,3 +30,6 @@
 
 /obj/effect/elevator/vehicle
 	icon_state = "vehicle_elevator_lowered"
+
+/obj/effect/elevator/multilevel
+	icon_state = "multilevel_elevator"
