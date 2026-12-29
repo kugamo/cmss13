@@ -58,17 +58,20 @@ SUBSYSTEM_DEF(shuttle)
 	var/loading_shuttle = FALSE
 
 	/// For shipside multilevel elevators, unique list of all the stops
-	var/list/obj/effect/landmark/supply_elevator/multilevel/elevator_stops = list()
+	var/list/obj/effect/landmark/supply_elevator/multilevel/registered_elevator_stops = list()
+
+	// A list of multilevel elevator destinations, keyed by area name, informed by mapped in /obj/effect/landmark/supply_elevator/multilevel
+	var/list/elevator_network = list()
 
 	/// Have all the multilevel elevator landmarks found eachother yet
-	var/list/elevator_network_built = FALSE
+	var/elevator_network_built = FALSE
 
 	/// MultiElevators have dedicated controller objects, in this list
-	var/list/obj/structure/elevator_controller/elevator_controllers = list()
+	var/list/obj/structure/multilevel_elevator_controller/elevator_controllers = list()
 
 	/// MultiElevators -- TODO:make this less snowflakey
-	var/datum/elevator_platform/general_elevator
-	var/datum/elevator_platform/req_elevator
+	var/datum/shuttle/elevator_platform/req_elevator
+	var/datum/shuttle/elevator_platform/general_elevator
 
 /datum/controller/subsystem/shuttle/Initialize(timeofday)
 	initial_load()
@@ -78,6 +81,30 @@ SUBSYSTEM_DEF(shuttle)
 	for(var/obj/docking_port/stationary/port as anything in stationary)
 		port.load_roundstart()
 		CHECK_TICK
+
+	if(!elevator_network_built)
+		link_elevator_stops()
+
+	req_elevator = new /datum/shuttle/elevator_platform(ELEVATOR_REQUISITIONS)
+	general_elevator = new /datum/shuttle/elevator_platform(ELEVATOR_GENERAL)
+
+	req_elevator.current_stop_name = "ASRS"
+	if(elevator_network["ASRS"])
+		elevator_network["ASRS"]["occupied_by"] = ELEVATOR_REQUISITIONS
+
+	for(var/area/area in GLOB.all_areas)
+		if(area.type == /area/supply/lordjrim/asrs)
+			var/obj/structure/multilevel_elevator_controller/EC = locate() in area
+			if(EC)
+				EC.linked_platform = req_elevator
+			break
+
+	for(var/area/area in GLOB.all_areas)
+		if(area.type == /area/supply/lordjrim/general_elevator_start)
+			var/obj/structure/multilevel_elevator_controller/EC = locate() in area
+			if(EC)
+				EC.linked_platform = general_elevator
+			break
 
 /datum/controller/subsystem/shuttle/fire(resumed = FALSE)
 	for(var/thing in mobile)
@@ -757,13 +784,13 @@ SUBSYSTEM_DEF(shuttle)
 *	adds the stop from the subsystem list, stops call this on their init; to be later used in link_elevator_stops()
 */
 /datum/controller/subsystem/shuttle/proc/register_elevator_stop(obj/effect/landmark/supply_elevator/multilevel/stop)
-	elevator_stops |= stop
+	registered_elevator_stops |= stop
 
 /**
 *	removes the stop from the subsystem list
 */
 /datum/controller/subsystem/shuttle/proc/unregister_elevator_stop(obj/effect/landmark/supply_elevator/multilevel/stop)
-	elevator_stops -= stop
+	registered_elevator_stops -= stop
 
 /**
 *	Called by every multilevel elevator landmark after lateinit, early returns after being run once already
@@ -772,64 +799,111 @@ SUBSYSTEM_DEF(shuttle)
 /datum/controller/subsystem/shuttle/proc/link_elevator_stops()
 	if(elevator_network_built)
 		return
-	elevator_network_built = TRUE
 
-	for(var/obj/effect/landmark/supply_elevator/multilevel/stop in elevator_stops)
-		// Checking for landmarks directly above/below in othe zlevels
+	elevator_network = list()
+
+	// First pass: create a node for every registered stop, named from its area
+	for(var/obj/effect/landmark/supply_elevator/multilevel/stop in registered_elevator_stops)
+		var/area/stop_area = get_area(stop)
+		if(!stop_area)
+			continue
+
+		var/stop_name = stop_area.name
+		// collision guard – if two stops somehow share an area name, append coords
+		if(elevator_network[stop_name])
+			stop_name = "[stop_name] ([stop.x],[stop.y],[stop.z])"
+
+		elevator_network[stop_name] = list(
+			"name"          = stop_name,
+			"area"          = stop_area,
+			"area_type"     = stop_area.type,
+			"landmark"      = stop,
+			"req_exclusive" = stop.req_exclusive,
+			"hidden"        = stop.hidden,
+			"above"         = null,          // will hold another area name
+			"below"         = null,
+			"horizontal"    = list()         // list of area names
+		)
+
+	// Second pass: wire the vertical and horizontal links
+	for(var/stop_name in elevator_network)
+		var/list/node = elevator_network[stop_name]
+		var/obj/effect/landmark/supply_elevator/multilevel/stop = node["landmark"]
+
+		// --- Vertical ---
 		var/turf/above_turf = locate(stop.x, stop.y, stop.z + 1)
 		var/turf/below_turf = locate(stop.x, stop.y, stop.z - 1)
-		if(above_turf)
-			stop.above = locate(/obj/effect/landmark/supply_elevator/multilevel) in above_turf
-		if(below_turf)
-			stop.below = locate(/obj/effect/landmark/supply_elevator/multilevel) in below_turf
 
-		// Checking for landmarks N/S/E/W
-		link_horizontal(stop, NORTH)
-		link_horizontal(stop, SOUTH)
-		link_horizontal(stop, EAST)
-		link_horizontal(stop, WEST)
+		while(!node["above"] && above_turf)
+			var/obj/effect/landmark/supply_elevator/multilevel/found = locate(/obj/effect/landmark/supply_elevator/multilevel) in above_turf
+			if(found)
+				var/area/found_area = get_area(found)
+				if(found_area && elevator_network[found_area.name])
+					node["above"] = found_area.name
+					// mutual link
+					if(!elevator_network[found_area.name]["below"])
+						elevator_network[found_area.name]["below"] = stop_name
+				break
+			above_turf = locate(above_turf.x, above_turf.y, above_turf.z + 1)
+
+		while(!node["below"] && below_turf)
+			var/obj/effect/landmark/supply_elevator/multilevel/found = locate(/obj/effect/landmark/supply_elevator/multilevel) in below_turf
+			if(found)
+				var/area/found_area = get_area(found)
+				if(found_area && elevator_network[found_area.name])
+					node["below"] = found_area.name
+					if(!elevator_network[found_area.name]["above"])
+						elevator_network[found_area.name]["above"] = stop_name
+				break
+			below_turf = locate(below_turf.x, below_turf.y, below_turf.z - 1)
+
+		// --- Horizontal ---
+		link_horizontal(stop_name, NORTH)
+		link_horizontal(stop_name, SOUTH)
+		link_horizontal(stop_name, EAST)
+		link_horizontal(stop_name, WEST)
+
+	elevator_network_built = TRUE
+	message_admins("Elevator network built with [length(elevator_network)] stops.")
 
 /**
 *	Searches for another multilevel elevator landmark in a particular direction starting from original one,
 *	and if found links it and returns
 */
-/datum/controller/subsystem/shuttle/proc/link_horizontal(obj/effect/landmark/supply_elevator/multilevel/origin, dir)
-	var/turf/current = get_turf(origin)
-	var/step_dir = dir
-	var/max_steps = 200   // safety
-	for(var/i in 1 to max_steps)
-		current = get_step(current, step_dir)
-		if(!current || current.z != origin.z)
-			break
-		var/obj/effect/landmark/supply_elevator/multilevel/found = locate() in current
+/datum/controller/subsystem/shuttle/proc/link_horizontal(stop_name, direction)
+	var/list/node = elevator_network[stop_name]
+	var/obj/effect/landmark/supply_elevator/multilevel/stop = node["landmark"]
+	var/turf/check_turf = get_step(stop, direction)
+
+	while(check_turf)
+		var/obj/effect/landmark/supply_elevator/multilevel/found = locate(/obj/effect/landmark/supply_elevator/multilevel) in check_turf
 		if(found)
-			if(found != origin && !(found in origin.horizontal))
-				origin.horizontal |= found
-				found.horizontal |= origin
+			var/area/found_area = get_area(found)
+			if(found_area && elevator_network[found_area.name] && !(found_area.name in node["horizontal"]))
+				node["horizontal"] += found_area.name
+				// mutual
+				if(!(stop_name in elevator_network[found_area.name]["horizontal"]))
+					elevator_network[found_area.name]["horizontal"] += stop_name
 			break
-
-// simple getter, returns the stop via id
-/datum/controller/subsystem/shuttle/proc/get_elevator_stop_by_id(id)
-	for(var/obj/effect/landmark/supply_elevator/multilevel/stop in elevator_stops)
-		if(stop.id == id)
-			return stop
-
-// Simple helper, returns a list of all the stops on given zlevel
-/datum/controller/subsystem/shuttle/proc/get_stops_on_z(zlevel)
-	var/list/result = list()
-	for(var/obj/effect/landmark/supply_elevator/multilevel/stop in elevator_stops)
-		if(stop.z == zlevel)
-			result += stop
-	return result
+		check_turf = get_step(check_turf, direction)
 
 // Simple adjacency list for pathfinding (vertical + horizontal)
-/datum/controller/subsystem/shuttle/proc/get_neighbors(obj/effect/landmark/supply_elevator/multilevel/stop)
+/datum/controller/subsystem/shuttle/proc/get_neighbors(stop_or_name)
+	var/list/node
+	if(islist(stop_or_name))
+		node = stop_or_name
+	else
+		node = elevator_network[stop_or_name]
+
+	if(!node)
+		return list()
+
 	var/list/neighbors = list()
-	if(stop.above)
-		neighbors += stop.above
-	if(stop.below)
-		neighbors += stop.below
-	neighbors += stop.horizontal
+	if(node["above"])
+		neighbors += node["above"]
+	if(node["below"])
+		neighbors += node["below"]
+	neighbors += node["horizontal"]
 	return neighbors
 
 

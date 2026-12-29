@@ -42,30 +42,20 @@
 /obj/effect/landmark/supply_elevator/multilevel
 	name = "multilevel supply elevator stop"
 	icon_state = "elevator"
-	var/display_name = "Elevator Stop"	//Used in UI
+	flags_atom = NO_ZFALL
+	mouse_opacity = FALSE
+	alpha = 0
 	var/req_exclusive = FALSE	//Is this stop only accessible to requistions
-	var/occupied_by	//the actual elevator if its stopped here
-	var/id
-
-	// Network links (populated in LateInitialize)
-	var/obj/effect/landmark/supply_elevator/multilevel/above
-	var/obj/effect/landmark/supply_elevator/multilevel/below
-	var/list/obj/effect/landmark/supply_elevator/multilevel/horizontal = list()
+	var/hidden = FALSE
 
 /obj/effect/landmark/supply_elevator/multilevel/Initialize(mapload, ...)
 	. = ..()
-	if(!id)
-		id = "[x]-[y]-[z]"
 	SSshuttle.register_elevator_stop(src)
+	return INITIALIZE_HINT_LATELOAD
 
 /obj/effect/landmark/supply_elevator/multilevel/LateInitialize()
-	. = ..()
-	SSshuttle.link_elevator_stops()
-
-/obj/effect/landmark/supply_elevator/multilevel/Destroy()
-	SSshuttle.unregister_elevator_stop(src)
-	return ..()
-
+	SSshuttle.link_elevator_stops(src)
+	qdel(src)
 
 /datum/shuttle/ferry/supply
 	iselevator = 1

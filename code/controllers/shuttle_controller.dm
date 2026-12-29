@@ -14,6 +14,10 @@
 
 	var/datum/shuttle/ferry/supply/shuttle
 
+	//TODO: Make less snowflakey
+	if(SSmapping.get_main_ship_name() == "USS Lordjrim")
+		return
+
 	// Supply shuttle
 	shuttle = new/datum/shuttle/ferry/supply()
 	shuttle.location = 1

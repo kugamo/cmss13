@@ -505,7 +505,6 @@
 	var/turf/turf_above = locate(x, y, z + 1)
 	for(var/obj/structure/prop/invuln/tranformer_arc/arcer in range(5, turf_above))
 		arcers += arcer
-		message_admins("[src] found an arcer at:", arcer.x, arcer.y, arcer.z)
 	if(length(arcers))
 		next_electrical_arc = world.time + rand(15, 30) SECONDS
 

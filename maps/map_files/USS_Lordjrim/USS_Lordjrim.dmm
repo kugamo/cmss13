@@ -1,4 +1,10 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aaa" = (
+/obj/effect/landmark/supply_elevator/multilevel{
+	hidden = 1
+	},
+/turf/open/floor/plating/bare_catwalk,
+/area/supply/lordjrim/general_elevator_start)
 "aab" = (
 /obj/structure/machinery/door/poddoor/almayer/open{
 	id = "Hangar Lockdown";
@@ -1592,8 +1598,8 @@
 /turf/open/floor/almayer,
 /area/lordjrim/elevator/hangar/fore)
 "adS" = (
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/hangar/fore)
+/turf/open_space,
+/area/supply/lordjrim/vc)
 "adT" = (
 /obj/structure/machinery/door/poddoor/railing{
 	dir = 8;
@@ -1731,11 +1737,9 @@
 /turf/open/floor/almayer/cargo_arrow/west,
 /area/lordjrim/elevator/hangar/fore)
 "aep" = (
-/obj/effect/landmark/supply_elevator/multilevel{
-	display_name = "VC & Secondary Hangar"
-	},
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/hangar/fore)
+/obj/effect/landmark/supply_elevator/multilevel,
+/turf/open_space,
+/area/supply/lordjrim/vc)
 "aeq" = (
 /obj/structure/machinery/door/poddoor/railing{
 	dir = 8;
@@ -2276,6 +2280,12 @@
 /obj/structure/bed/chair,
 /turf/open/floor/almayer,
 /area/lordjrim/hallways/hangar)
+"afO" = (
+/obj/effect/landmark/supply_elevator/multilevel{
+	hidden = 1
+	},
+/turf/open/floor/plating/bare_catwalk,
+/area/supply/lordjrim/asrs)
 "afP" = (
 /obj/structure/ladder/multiz,
 /obj/structure/platform/metal/almayer_smooth/north,
@@ -2972,7 +2982,7 @@
 	icon_state = "test_floor6_catwalky";
 	dir = 10
 	},
-/area/supply/dock/secondary)
+/area/supply/lordjrim/general_elevator_start)
 "ahS" = (
 /obj/structure/pipes/standard/manifold/hidden/supply{
 	dir = 1
@@ -3154,7 +3164,7 @@
 /turf/open/floor/almayer/test_floor6{
 	icon_state = "test_floor6_catwalky"
 	},
-/area/supply/dock/secondary)
+/area/supply/lordjrim/general_elevator_start)
 "ais" = (
 /turf/open/floor/almayer/no_build/plate,
 /area/lordjrim/command/cichallway)
@@ -3187,6 +3197,9 @@
 "aiz" = (
 /turf/open/floor/almayer/bluecorner/south,
 /area/lordjrim/command/cichallway)
+"aiA" = (
+/turf/open_space,
+/area/supply/lordjrim/maintenace_corridor)
 "aiB" = (
 /obj/structure/sign/safety/hazard{
 	pixel_y = -24;
@@ -3663,6 +3676,9 @@
 /obj/structure/ladder/multiz,
 /turf/open/floor/almayer/cargo,
 /area/lordjrim/command/cichallway)
+"akd" = (
+/turf/open_space,
+/area/supply/lordjrim/maintenace_corridor/research)
 "ake" = (
 /obj/structure/machinery/light{
 	dir = 8
@@ -4369,6 +4385,9 @@
 	},
 /turf/open/floor/almayer/blue/east,
 /area/lordjrim/living/offices/flight)
+"amb" = (
+/turf/open_space,
+/area/supply/lordjrim/maintenace_corridor/medbay)
 "amc" = (
 /turf/open/floor/almayer/plate,
 /area/lordjrim/engineering/lower)
@@ -4835,8 +4854,8 @@
 /turf/open/floor/almayer/mono,
 /area/lordjrim/engineering/lower/engine_core)
 "anr" = (
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/lower/fore)
+/turf/open_space,
+/area/supply/lordjrim/brig)
 "ans" = (
 /obj/structure/machinery/door/poddoor/railing{
 	dir = 8;
@@ -5050,7 +5069,7 @@
 /area/lordjrim/elevator/lower/aft)
 "anR" = (
 /turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/lower/aft)
+/area/supply/lordjrim/cic)
 "anS" = (
 /obj/structure/flora/pottedplant/random,
 /turf/open/floor/almayer,
@@ -5350,11 +5369,9 @@
 /turf/closed/wall/almayer/reinforced,
 /area/lordjrim/elevator/lower/fore)
 "aoG" = (
-/obj/effect/landmark/supply_elevator/multilevel{
-	display_name = "CIC"
-	},
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/lower/fore)
+/obj/effect/landmark/supply_elevator/multilevel,
+/turf/open_space,
+/area/supply/lordjrim/brig)
 "aoH" = (
 /obj/structure/terminal{
 	dir = 1
@@ -5492,12 +5509,14 @@
 "aoW" = (
 /turf/open/floor/plating/plating_catwalk,
 /area/lordjrim/elevator/lower/aft)
+"aoX" = (
+/obj/effect/elevator,
+/turf/open_space,
+/area/supply/lordjrim/maintenace_corridor)
 "aoY" = (
-/obj/effect/landmark/supply_elevator/multilevel{
-	display_name = "Brig"
-	},
+/obj/effect/landmark/supply_elevator/multilevel,
 /turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/lower/aft)
+/area/supply/lordjrim/cic)
 "aoZ" = (
 /obj/structure/surface/table/almayer,
 /obj/structure/machinery/recharger{
@@ -6674,7 +6693,7 @@
 	icon_state = "test_floor6_catwalky";
 	dir = 6
 	},
-/area/supply/dock/secondary)
+/area/supply/lordjrim/general_elevator_start)
 "arQ" = (
 /obj/structure/machinery/light/small{
 	dir = 8
@@ -7131,7 +7150,7 @@
 	icon_state = "test_floor6_catwalky";
 	dir = 10
 	},
-/area/supply/dock)
+/area/supply/lordjrim/asrs)
 "asY" = (
 /obj/structure/machinery/light,
 /turf/open/floor/almayer/orange,
@@ -7382,7 +7401,7 @@
 /turf/open/floor/almayer/test_floor6{
 	icon_state = "test_floor6_catwalky"
 	},
-/area/supply/dock)
+/area/supply/lordjrim/asrs)
 "atF" = (
 /obj/structure/foamed_metal,
 /turf/open/floor/plating,
@@ -7478,7 +7497,7 @@
 	icon_state = "test_floor6_catwalky";
 	dir = 6
 	},
-/area/supply/dock)
+/area/supply/lordjrim/asrs)
 "atW" = (
 /obj/structure/stairs/multiz/down{
 	dir = 8
@@ -8049,7 +8068,7 @@
 	icon_state = "test_floor6_catwalky";
 	dir = 8
 	},
-/area/supply/dock/secondary)
+/area/supply/lordjrim/general_elevator_start)
 "avz" = (
 /obj/structure/machinery/gear{
 	id = "supply_elevator_gear"
@@ -8200,14 +8219,15 @@
 /area/lordjrim/elevator/maintlevel/fore_transit)
 "avW" = (
 /turf/open/floor/plating/bare_catwalk,
-/area/supply/dock/secondary)
+/area/supply/lordjrim/general_elevator_start)
 "avX" = (
 /obj/structure/platform/metal/almayer_smooth,
 /turf/open/floor/almayer/cargo_arrow/west,
 /area/lordjrim/elevator/maintlevel/fore)
 "avY" = (
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/maintlevel/fore)
+/obj/structure/platform/metal/almayer_smooth,
+/turf/open_space,
+/area/supply/lordjrim/maintenace_corridor/research)
 "avZ" = (
 /obj/structure/platform/metal/almayer_smooth,
 /turf/open/floor/almayer/cargo_arrow/east,
@@ -8223,7 +8243,7 @@
 "awc" = (
 /obj/structure/platform/metal/almayer_smooth,
 /turf/open/floor/plating,
-/area/lordjrim/elevator/maintlevel/mid)
+/area/supply/lordjrim/maintenace_corridor/req)
 "awd" = (
 /obj/structure/platform/metal/almayer_smooth,
 /turf/open/floor/almayer/cargo_arrow/east,
@@ -8233,8 +8253,9 @@
 /turf/open/floor/almayer/cargo_arrow/west,
 /area/lordjrim/elevator/maintlevel/aft)
 "awf" = (
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/maintlevel/aft)
+/obj/structure/platform/metal/almayer_smooth,
+/turf/open_space,
+/area/supply/lordjrim/maintenace_corridor/medbay)
 "awg" = (
 /obj/structure/platform/metal/almayer_smooth,
 /turf/open/floor/almayer/cargo_arrow/east,
@@ -8337,7 +8358,7 @@
 /area/lordjrim/elevator/maintlevel/mid)
 "awy" = (
 /turf/open/floor/plating,
-/area/lordjrim/elevator/maintlevel/mid)
+/area/supply/lordjrim/maintenace_corridor/req)
 "awz" = (
 /obj/structure/monorail{
 	dir = 4;
@@ -8405,16 +8426,16 @@
 	icon_state = "test_floor6_catwalky";
 	dir = 4
 	},
-/area/supply/dock/secondary)
+/area/supply/lordjrim/general_elevator_start)
 "awM" = (
 /turf/open/floor/almayer/cargo_arrow/west,
 /area/lordjrim/elevator/maintlevel/fore)
 "awN" = (
 /obj/effect/landmark/supply_elevator/multilevel{
-	display_name = "Fore Shaft Maintenance Corridor"
+	hidden = 1
 	},
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/maintlevel/fore)
+/turf/open_space,
+/area/supply/lordjrim/maintenace_corridor/research)
 "awO" = (
 /turf/open/floor/almayer/cargo_arrow/east,
 /area/lordjrim/elevator/maintlevel/fore)
@@ -8426,10 +8447,10 @@
 /area/lordjrim/elevator/maintlevel/mid)
 "awR" = (
 /obj/effect/landmark/supply_elevator/multilevel{
-	display_name = "Requisitions Maintenance Corridor"
+	hidden = 1
 	},
 /turf/open/floor/plating,
-/area/lordjrim/elevator/maintlevel/mid)
+/area/supply/lordjrim/maintenace_corridor/req)
 "awS" = (
 /turf/open/floor/almayer/cargo_arrow/east,
 /area/lordjrim/elevator/maintlevel/mid)
@@ -8438,10 +8459,10 @@
 /area/lordjrim/elevator/maintlevel/aft)
 "awU" = (
 /obj/effect/landmark/supply_elevator/multilevel{
-	display_name = "Aft Shaft Maintenance Corridor"
+	hidden = 1
 	},
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/maintlevel/aft)
+/turf/open_space,
+/area/supply/lordjrim/maintenace_corridor/medbay)
 "awV" = (
 /turf/open/floor/almayer/plate,
 /area/lordjrim/elevator/maintlevel/aft_transit)
@@ -8535,15 +8556,15 @@
 	icon_state = "test_floor6_catwalky";
 	dir = 8
 	},
-/area/supply/dock)
+/area/supply/lordjrim/asrs)
 "axp" = (
 /obj/structure/platform/metal/almayer_smooth/north,
 /turf/open/floor/almayer/cargo_arrow/west,
 /area/lordjrim/elevator/maintlevel/fore)
 "axq" = (
 /obj/structure/platform/metal/almayer_smooth/north,
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/maintlevel/fore)
+/turf/open_space,
+/area/supply/lordjrim/maintenace_corridor/research)
 "axr" = (
 /obj/structure/platform/metal/almayer_smooth/north,
 /turf/open/floor/almayer/cargo_arrow/east,
@@ -8570,7 +8591,7 @@
 "axv" = (
 /obj/structure/platform/metal/almayer_smooth/north,
 /turf/open/floor/plating,
-/area/lordjrim/elevator/maintlevel/mid)
+/area/supply/lordjrim/maintenace_corridor/req)
 "axw" = (
 /obj/structure/platform/metal/almayer_smooth/north,
 /turf/open/floor/almayer/cargo_arrow/east,
@@ -8581,8 +8602,8 @@
 /area/lordjrim/elevator/maintlevel/aft)
 "axy" = (
 /obj/structure/platform/metal/almayer_smooth/north,
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/maintlevel/aft)
+/turf/open_space,
+/area/supply/lordjrim/maintenace_corridor/medbay)
 "axz" = (
 /obj/structure/machinery/landinglight/delayone{
 	dir = 4
@@ -8672,7 +8693,7 @@
 /area/lordjrim/engineering/lower)
 "axN" = (
 /turf/open/floor/almayer/test_floor5,
-/area/supply/dock)
+/area/supply/lordjrim/asrs)
 "axO" = (
 /obj/structure/platform/metal/almayer_smooth/north,
 /turf/open_space,
@@ -8877,20 +8898,20 @@
 /area/lordjrim/command/airoom)
 "ayt" = (
 /turf/open/floor/plating/bare_catwalk,
-/area/supply/dock)
+/area/supply/lordjrim/asrs)
 "ayu" = (
 /turf/open/floor/almayer/test_floor6{
 	icon_state = "test_floor6_catwalky";
 	dir = 4
 	},
-/area/supply/dock)
+/area/supply/lordjrim/asrs)
 "ayv" = (
-/obj/structure/elevator_controller,
+/obj/structure/multilevel_elevator_controller,
 /turf/open/floor/almayer/test_floor6{
 	icon_state = "test_floor6_catwalky";
 	dir = 9
 	},
-/area/supply/dock/secondary)
+/area/supply/lordjrim/general_elevator_start)
 "ayw" = (
 /obj/structure/stairs{
 	dir = 4;
@@ -10408,13 +10429,13 @@
 	icon_state = "test_floor6_catwalky";
 	dir = 1
 	},
-/area/supply/dock/secondary)
+/area/supply/lordjrim/general_elevator_start)
 "aCB" = (
 /turf/open/floor/almayer/test_floor6{
 	icon_state = "test_floor6_catwalky";
 	dir = 5
 	},
-/area/supply/dock/secondary)
+/area/supply/lordjrim/general_elevator_start)
 "aCC" = (
 /obj/structure/stairs/perspective{
 	dir = 1;
@@ -12768,7 +12789,7 @@
 	id = "supply_elevator_railing"
 	},
 /turf/open/floor/almayer/silverfull2,
-/area/lordjrim/elevator/mid/fore)
+/area/lordjrim/medical/medical_science)
 "aId" = (
 /obj/structure/machinery/door/poddoor/railing{
 	id = "supply_elevator_railing"
@@ -12780,7 +12801,7 @@
 	id = "supply_elevator_railing"
 	},
 /turf/open/floor/almayer/silverfull2,
-/area/lordjrim/elevator/mid/fore)
+/area/lordjrim/medical/medical_science)
 "aIe" = (
 /obj/structure/machinery/light{
 	dir = 4
@@ -12959,11 +12980,11 @@
 	dir = 4
 	},
 /turf/open/floor/plating,
-/area/lordjrim/elevator/mid/fore)
+/area/lordjrim/medical/medical_science)
 "aIG" = (
 /obj/effect/elevator/multilevel,
 /turf/open_space,
-/area/lordjrim/elevator/mid/fore)
+/area/supply/lordjrim/research)
 "aIH" = (
 /turf/open/floor/almayer/mono,
 /area/lordjrim/elevator/mid/fore)
@@ -13022,7 +13043,7 @@
 "aIP" = (
 /obj/effect/elevator/multilevel,
 /turf/open_space,
-/area/lordjrim/squads/req)
+/area/supply/lordjrim/req)
 "aIQ" = (
 /obj/structure/machinery/door/poddoor/railing{
 	dir = 8;
@@ -13080,7 +13101,7 @@
 "aIY" = (
 /obj/effect/elevator/multilevel,
 /turf/open_space,
-/area/lordjrim/elevator/mid/aft)
+/area/supply/lordjrim/engi)
 "aIZ" = (
 /obj/structure/machinery/light{
 	dir = 8
@@ -13415,11 +13436,9 @@
 	},
 /area/lordjrim/medical/medical_science)
 "aJO" = (
-/obj/effect/landmark/supply_elevator/multilevel{
-	display_name = "Medbay"
-	},
+/obj/effect/landmark/supply_elevator/multilevel,
 /turf/open_space,
-/area/lordjrim/elevator/mid/fore)
+/area/supply/lordjrim/research)
 "aJP" = (
 /obj/structure/machinery/door/poddoor/railing{
 	dir = 8;
@@ -13440,11 +13459,10 @@
 /area/lordjrim/squads/req)
 "aJS" = (
 /obj/effect/landmark/supply_elevator/multilevel{
-	display_name = "Requisitions";
 	req_exclusive = 1
 	},
 /turf/open_space,
-/area/lordjrim/squads/req)
+/area/supply/lordjrim/req)
 "aJT" = (
 /obj/structure/machinery/door/poddoor/railing{
 	dir = 8;
@@ -13506,11 +13524,9 @@
 /turf/open/floor/almayer,
 /area/lordjrim/elevator/mid/mid)
 "aKb" = (
-/obj/effect/landmark/supply_elevator/multilevel{
-	display_name = "Engineering"
-	},
+/obj/effect/landmark/supply_elevator/multilevel,
 /turf/open_space,
-/area/lordjrim/elevator/mid/aft)
+/area/supply/lordjrim/engi)
 "aKc" = (
 /obj/structure/machinery/door/poddoor/railing{
 	dir = 8;
@@ -13749,7 +13765,7 @@
 	id = "supply_elevator_railing"
 	},
 /turf/open/floor/almayer/silverfull2,
-/area/lordjrim/elevator/mid/fore)
+/area/lordjrim/medical/medical_science)
 "aKF" = (
 /obj/structure/machinery/door/poddoor/railing{
 	dir = 2;
@@ -13763,7 +13779,7 @@
 	id = "supply_elevator_railing"
 	},
 /turf/open/floor/almayer/silverfull2,
-/area/lordjrim/elevator/mid/fore)
+/area/lordjrim/medical/medical_science)
 "aKG" = (
 /obj/structure/toilet{
 	dir = 4;
@@ -15523,12 +15539,12 @@
 /turf/open/floor/almayer/cargo,
 /area/lordjrim/engineering/upper_engineering/starboard)
 "aOI" = (
-/obj/structure/elevator_controller,
+/obj/structure/multilevel_elevator_controller,
 /turf/open/floor/almayer/test_floor6{
 	icon_state = "test_floor6_catwalky";
 	dir = 9
 	},
-/area/supply/dock)
+/area/supply/lordjrim/asrs)
 "aOJ" = (
 /obj/structure/barricade/handrail/no_vault{
 	dir = 1
@@ -16466,7 +16482,7 @@
 	icon_state = "test_floor6_catwalky";
 	dir = 1
 	},
-/area/supply/dock)
+/area/supply/lordjrim/asrs)
 "aRB" = (
 /obj/structure/window/framed/almayer,
 /obj/structure/machinery/door/firedoor/border_only/almayer{
@@ -17187,7 +17203,7 @@
 	icon_state = "test_floor6_catwalky";
 	dir = 5
 	},
-/area/supply/dock)
+/area/supply/lordjrim/asrs)
 "aTx" = (
 /obj/structure/machinery/light{
 	dir = 8
@@ -19896,7 +19912,7 @@
 	name = "launch track"
 	},
 /turf/open/floor/plating,
-/area/lordjrim/elevator/maintlevel/aft_transit)
+/area/supply/lordjrim/maintenace_corridor/engi)
 "baO" = (
 /obj/structure/machinery/door/firedoor/border_only/almayer,
 /obj/structure/machinery/door/airlock/multi_tile/almayer/marine/shared/charlie_delta{
@@ -20462,7 +20478,7 @@
 "bcn" = (
 /obj/effect/elevator/multilevel,
 /turf/open_space,
-/area/lordjrim/elevator/upper/fore)
+/area/supply/lordjrim/recreation)
 "bco" = (
 /obj/structure/prop/hybrisa/factory/robotic_arm{
 	pixel_x = -11
@@ -20608,7 +20624,7 @@
 "bcG" = (
 /obj/effect/elevator/multilevel,
 /turf/open_space,
-/area/lordjrim/elevator/upper/aft)
+/area/supply/lordjrim/messhall)
 "bcH" = (
 /obj/structure/machinery/door/poddoor/railing{
 	dir = 8;
@@ -21043,11 +21059,9 @@
 /turf/open/floor/prison/kitchen,
 /area/lordjrim/shipboard/brig/yard)
 "bdG" = (
-/obj/effect/landmark/supply_elevator/multilevel{
-	display_name = "Recreation & AA"
-	},
+/obj/effect/landmark/supply_elevator/multilevel,
 /turf/open_space,
-/area/lordjrim/elevator/upper/fore)
+/area/supply/lordjrim/recreation)
 "bdH" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "cargo"
@@ -21066,7 +21080,7 @@
 "bdI" = (
 /obj/structure/platform/metal/almayer_smooth/north,
 /turf/open/floor/plating,
-/area/lordjrim/elevator/maintlevel/aft_transit)
+/area/supply/lordjrim/maintenace_corridor/engi)
 "bdJ" = (
 /turf/open/floor/hybrisa/carpet/carpetgreen,
 /area/lordjrim/medical/lower_medical_lobby)
@@ -21129,11 +21143,9 @@
 	},
 /area/lordjrim/elevator/upper/aft)
 "bdU" = (
-/obj/effect/landmark/supply_elevator/multilevel{
-	display_name = "Kitchen & Mess Hall"
-	},
+/obj/effect/landmark/supply_elevator/multilevel,
 /turf/open_space,
-/area/lordjrim/elevator/upper/aft)
+/area/supply/lordjrim/messhall)
 "bdV" = (
 /obj/structure/machinery/door/poddoor/railing{
 	dir = 8;
@@ -21717,7 +21729,7 @@
 /area/lordjrim/elevator/maintlevel/aft_transit)
 "bfk" = (
 /turf/open/floor/plating,
-/area/lordjrim/elevator/maintlevel/aft_transit)
+/area/supply/lordjrim/maintenace_corridor/engi)
 "bfl" = (
 /obj/structure/transmitter/rotary{
 	name = "CMO Office Telephone";
@@ -25792,9 +25804,6 @@
 	},
 /turf/open/floor/plating,
 /area/lordjrim/medical/containment)
-"bpE" = (
-/turf/closed/wall/almayer/white/reinforced,
-/area/lordjrim/elevator/mid/fore)
 "bpF" = (
 /obj/structure/machinery/door/poddoor/shutters/almayer/containment{
 	id = "W_Containment_Cell_Umbilical";
@@ -27784,8 +27793,8 @@
 /area/space)
 "btT" = (
 /obj/effect/elevator/multilevel,
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/hangar/fore)
+/turf/open_space,
+/area/supply/lordjrim/vc)
 "btU" = (
 /obj/structure/bed/sofa/vert/grey/top{
 	pixel_y = 8
@@ -28928,8 +28937,8 @@
 /area/space)
 "bxy" = (
 /obj/effect/elevator/multilevel,
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/hangar/aft)
+/turf/open_space,
+/area/supply/lordjrim/hangar)
 "bxz" = (
 /obj/item/tool/warning_cone{
 	pixel_x = -12;
@@ -30186,12 +30195,12 @@
 /area/lordjrim/engineering/lower)
 "bBk" = (
 /obj/effect/elevator/multilevel,
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/lower/fore)
+/turf/open_space,
+/area/supply/lordjrim/brig)
 "bBl" = (
 /obj/effect/elevator/multilevel,
 /turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/lower/aft)
+/area/supply/lordjrim/cic)
 "bBm" = (
 /obj/structure/machinery/light/small{
 	dir = 1
@@ -30359,25 +30368,26 @@
 /area/lordjrim/medical/containment)
 "bBG" = (
 /obj/effect/elevator/multilevel,
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/maintlevel/fore)
+/obj/structure/platform/metal/almayer_smooth,
+/turf/open_space,
+/area/supply/lordjrim/maintenace_corridor/research)
 "bBH" = (
 /obj/effect/elevator/multilevel,
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/maintlevel/aft)
+/obj/structure/platform/metal/almayer_smooth,
+/turf/open_space,
+/area/supply/lordjrim/maintenace_corridor/medbay)
 "bBI" = (
 /obj/effect/landmark/supply_elevator/multilevel{
-	display_name = "Engineering Maintenance Corridor"
+	hidden = 1
 	},
 /turf/open/floor/plating,
-/area/lordjrim/elevator/maintlevel/aft_transit)
+/area/supply/lordjrim/maintenace_corridor/engi)
 "bBJ" = (
 /obj/effect/landmark/supply_elevator/multilevel{
-	display_name = "ASRS Maintenance Corridor";
-	req_exclusive = 1
+	hidden = 1
 	},
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/maintlevel/asrs)
+/turf/open_space,
+/area/supply/lordjrim/maintenace_corridor)
 "bBK" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "S";
@@ -30469,16 +30479,16 @@
 /area/lordjrim/elevator/mid/aft)
 "bBW" = (
 /turf/open_space,
-/area/lordjrim/elevator/mid/fore)
+/area/supply/lordjrim/research)
 "bBX" = (
 /turf/open_space,
-/area/lordjrim/squads/req)
+/area/supply/lordjrim/req)
 "bBY" = (
 /turf/open_space,
-/area/lordjrim/elevator/mid/mid)
+/area/supply/lordjrim/medbay)
 "bBZ" = (
 /turf/open_space,
-/area/lordjrim/elevator/mid/aft)
+/area/supply/lordjrim/engi)
 "bCa" = (
 /obj/structure/machinery/door/poddoor/railing{
 	dir = 2;
@@ -30760,10 +30770,10 @@
 /area/lordjrim/hallways/upper/firing_range_hallway)
 "bCU" = (
 /turf/open_space,
-/area/lordjrim/elevator/upper/fore)
+/area/supply/lordjrim/recreation)
 "bCV" = (
 /turf/open_space,
-/area/lordjrim/elevator/upper/aft)
+/area/supply/lordjrim/messhall)
 "bCW" = (
 /obj/structure/machinery/light/small/red,
 /turf/open/floor/plating,
@@ -34444,11 +34454,9 @@
 /turf/open/floor/almayer/plate,
 /area/lordjrim/hallways/hangar)
 "ezY" = (
-/obj/effect/landmark/supply_elevator/multilevel{
-	display_name = "Research"
-	},
+/obj/effect/landmark/supply_elevator/multilevel,
 /turf/open_space,
-/area/lordjrim/elevator/mid/mid)
+/area/supply/lordjrim/medbay)
 "eAQ" = (
 /obj/structure/stairs{
 	dir = 8;
@@ -35236,7 +35244,7 @@
 /turf/open/floor/plating/plating_catwalk/no_build,
 /area/space)
 "fnx" = (
-/turf/open/floor/almayer/empty/requisitions,
+/turf/open_space,
 /area/lordjrim/elevator/maintlevel/asrs)
 "fnC" = (
 /obj/structure/surface/table/reinforced/prison,
@@ -38238,7 +38246,7 @@
 /area/lordjrim/engineering/lower)
 "hYO" = (
 /obj/effect/elevator,
-/turf/open/floor/almayer/empty/requisitions,
+/turf/open_space,
 /area/lordjrim/elevator/maintlevel/asrs)
 "hZv" = (
 /obj/structure/surface/table/almayer,
@@ -45617,7 +45625,7 @@
 "oUR" = (
 /obj/structure/platform/metal/almayer_smooth,
 /turf/open/floor/plating,
-/area/lordjrim/elevator/maintlevel/aft_transit)
+/area/supply/lordjrim/maintenace_corridor/engi)
 "oUS" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/surface/table/almayer,
@@ -47078,11 +47086,9 @@
 /turf/open/floor/plating/plating_catwalk,
 /area/lordjrim/medical/medical_science)
 "pZW" = (
-/obj/effect/landmark/supply_elevator/multilevel{
-	display_name = "Hangar & OB"
-	},
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/hangar/aft)
+/obj/effect/landmark/supply_elevator/multilevel,
+/turf/open_space,
+/area/supply/lordjrim/hangar)
 "qah" = (
 /obj/structure/bookcase{
 	icon_state = "book-5";
@@ -49940,7 +49946,7 @@
 	req_one_access = list(28,206,207)
 	},
 /turf/open/floor/almayer/test_floor4,
-/area/lordjrim/elevator/mid/fore)
+/area/lordjrim/medical/medical_science)
 "sBJ" = (
 /obj/structure/machinery/light{
 	dir = 8
@@ -53465,7 +53471,7 @@
 "vyy" = (
 /obj/effect/elevator/multilevel,
 /turf/open_space,
-/area/lordjrim/elevator/mid/mid)
+/area/supply/lordjrim/medbay)
 "vyE" = (
 /obj/structure/filingcabinet/documentation/military_police/chestdrawer{
 	pixel_x = 8;
@@ -53580,8 +53586,8 @@
 	},
 /area/space)
 "vCc" = (
-/turf/open/floor/almayer/empty/requisitions,
-/area/lordjrim/elevator/hangar/aft)
+/turf/open_space,
+/area/supply/lordjrim/hangar)
 "vCf" = (
 /obj/effect/decal/warning_stripes{
 	icon_state = "door_warning2_red";
@@ -68307,7 +68313,7 @@ qTK
 pGw
 aCA
 avW
-avW
+aaa
 avW
 air
 pGw
@@ -74178,7 +74184,7 @@ qTK
 sLU
 aRA
 ayt
-ayt
+afO
 ayt
 atE
 sLU
@@ -123002,9 +123008,9 @@ aSh
 auu
 avA
 axq
-avY
-avY
-avY
+akd
+akd
+akd
 bBG
 avA
 auu
@@ -123105,9 +123111,9 @@ auu
 auu
 avA
 axq
-avY
-avY
-avY
+akd
+akd
+akd
 avY
 avA
 auu
@@ -123208,9 +123214,9 @@ auu
 auu
 avA
 axq
-avY
+akd
 awN
-avY
+akd
 avY
 avA
 auu
@@ -123311,9 +123317,9 @@ auu
 auu
 avA
 axq
-avY
-avY
-avY
+akd
+akd
+akd
 avY
 avA
 auu
@@ -123414,9 +123420,9 @@ auu
 auu
 avA
 axq
-avY
-avY
-avY
+akd
+akd
+akd
 avY
 avA
 auu
@@ -129903,9 +129909,9 @@ auu
 auu
 avG
 axy
-awf
-awf
-awf
+amb
+amb
+amb
 bBH
 avG
 auu
@@ -130006,9 +130012,9 @@ auu
 auu
 avG
 axy
-awf
-awf
-awf
+amb
+amb
+amb
 awf
 avG
 auu
@@ -130109,9 +130115,9 @@ auu
 auu
 avG
 axy
-awf
+amb
 awU
-awf
+amb
 awf
 avG
 auu
@@ -130212,9 +130218,9 @@ auu
 avd
 avG
 axy
-awf
-awf
-awf
+amb
+amb
+amb
 awf
 avG
 avd
@@ -130315,9 +130321,9 @@ avd
 avd
 avG
 axy
-awf
-awf
-awf
+amb
+amb
+amb
 awf
 avG
 avd
@@ -135773,11 +135779,11 @@ hWs
 fnx
 fnx
 fnx
-fnx
-hYO
-fnx
-fnx
-fnx
+aiA
+aoX
+aiA
+aiA
+aiA
 fnx
 fnx
 hYO
@@ -135876,11 +135882,11 @@ hWs
 fnx
 fnx
 fnx
-fnx
-fnx
-fnx
-fnx
-fnx
+aiA
+aiA
+aiA
+aiA
+aiA
 fnx
 fnx
 fnx
@@ -135979,11 +135985,11 @@ hWs
 fnx
 fnx
 fnx
-fnx
-fnx
+aiA
+aiA
 bBJ
-fnx
-fnx
+aiA
+aiA
 fnx
 fnx
 fnx
@@ -136082,11 +136088,11 @@ hWs
 fnx
 fnx
 fnx
-fnx
-fnx
-fnx
-fnx
-fnx
+aiA
+aiA
+aiA
+aiA
+aiA
 fnx
 fnx
 fnx
@@ -136185,11 +136191,11 @@ hWs
 fnx
 fnx
 fnx
-fnx
-fnx
-fnx
-fnx
-fnx
+aiA
+aiA
+aiA
+aiA
+aiA
 fnx
 fnx
 fnx
@@ -143498,13 +143504,13 @@ aDV
 aHa
 aGp
 aDV
-bpE
+bqK
 aIF
-bpE
+bqK
 sBF
-bpE
+bqK
 aIF
-bpE
+bqK
 aDV
 aHa
 aGp
@@ -143601,13 +143607,13 @@ aFD
 aFB
 aFB
 aFB
-bpE
+bqK
 bBW
 bBW
 bBW
 bBW
 aIG
-bpE
+bqK
 aFB
 aFB
 aFB
@@ -144013,13 +144019,13 @@ aHE
 aFB
 aFB
 aFB
-bpE
+bqK
 bBW
 bBW
 bBW
 bBW
 bBW
-bpE
+bqK
 aFB
 aFB
 aFB
@@ -144116,13 +144122,13 @@ aFD
 aFD
 aFD
 aFE
-bpE
+bqK
 aEQ
 gnG
 aJP
 gnG
 aEQ
-bpE
+bqK
 aHE
 aFD
 aFD
@@ -144214,23 +144220,23 @@ aOq
 aNN
 lwz
 aNq
-bpE
-bpE
-bpE
-bpE
-bpE
-bpE
+bqK
+bqK
+bqK
+bqK
+bqK
+bqK
 aIH
 aIH
 aIH
 aIH
 aIH
-bpE
-bpE
-bpE
-bpE
-bpE
-bpE
+bqK
+bqK
+bqK
+bqK
+bqK
+bqK
 aEf
 aDx
 aDk

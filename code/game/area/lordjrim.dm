@@ -1151,3 +1151,75 @@
 /area/lordjrim/underdeck/vehicle
 	name = "USS lordjrim - Under Deck Vehicle Bay"
 	icon_state = "req"
+
+/area/supply/lordjrim
+	name = "Elevator Stop"
+	icon_state = "shuttle3"
+
+/area/supply/lordjrim/asrs
+	name = "ASRS Elevator Stop"
+	fake_zlevel = 1
+
+/area/supply/lordjrim/general_elevator_start
+	name = "General Elevator Stowage"
+	fake_zlevel = 1
+
+/area/supply/lordjrim/hangar
+	name = "Hangar Elevator Stop"
+	fake_zlevel = 2
+
+/area/supply/lordjrim/vc
+	name = "Vehicle Workshop Elevator Stop"
+	fake_zlevel = 2
+
+/area/supply/lordjrim/cic
+	name = "CIC Elevator Stop"
+	fake_zlevel = 3
+
+/area/supply/lordjrim/brig
+	name = "Brig Elevator Stop"
+	fake_zlevel = 3
+
+/area/supply/lordjrim/maintenace_corridor
+	name = "ASRS Maintenace Corridor"
+	fake_zlevel = 4
+
+/area/supply/lordjrim/maintenace_corridor/engi
+	name = "Engineering Maintenace Corridor"
+	fake_zlevel = 4
+
+/area/supply/lordjrim/maintenace_corridor/medbay
+	name = "Medbay Maintenace Corridor"
+	fake_zlevel = 4
+
+/area/supply/lordjrim/maintenace_corridor/req
+	name = "Requisitions Maintenace Corridor"
+	fake_zlevel = 4
+
+/area/supply/lordjrim/maintenace_corridor/research
+	name = "Research Maintenace Corridor"
+	fake_zlevel = 4
+
+/area/supply/lordjrim/engi
+	name = "Engineering Elevator Stop"
+	fake_zlevel = 5
+
+/area/supply/lordjrim/medbay
+	name = "Medbay Elevator Stop"
+	fake_zlevel = 5
+
+/area/supply/lordjrim/req
+	name = "Requisitions Elevator Stop"
+	fake_zlevel = 5
+
+/area/supply/lordjrim/research
+	name = "Research Elevator Stop"
+	fake_zlevel = 5
+
+/area/supply/lordjrim/recreation
+	name = "Recreation Elevator Stop"
+	fake_zlevel = 6
+
+/area/supply/lordjrim/messhall
+	name = "Mess Hall Elevator Stop"
+	fake_zlevel = 6
